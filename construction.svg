@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-labelledby="title desc">
+<title id="title">Four convex pieces form a rectangle</title>
+<desc id="desc">The same two convex quadrilaterals and two triangular caps tile a regular octagon and a rectangle of aspect ratio square root of two. Matching colours and letters identify the pieces.</desc>
+<rect width="640" height="300" rx="8" fill="#fafafa"/>
+<g stroke="#253b48" stroke-width="1.7" stroke-linejoin="round">
+<polygon points="250.00,100.24 114.24,44.00 58.00,100.24 250.00,179.76" fill="#a5c7d4"/>
+<polygon points="58.00,100.24 58.00,179.76 193.76,236.00 250.00,179.76" fill="#8ec6b4"/>
+<polygon points="58.00,179.76 114.24,236.00 193.76,236.00" fill="#eaba79"/>
+<polygon points="250.00,100.24 193.76,44.00 114.24,44.00" fill="#df9f93"/>
+<polygon points="474.00,213.48 474.00,66.52 400.52,36.09 400.52,243.91" fill="#a5c7d4"/>
+<polygon points="547.48,36.09 474.00,66.52 474.00,213.48 547.48,243.91" fill="#8ec6b4"/>
+<polygon points="547.48,36.09 474.00,66.52 400.52,36.09" fill="#eaba79"/>
+<polygon points="400.52,243.91 474.00,213.48 547.48,243.91" fill="#df9f93"/>
+</g>
+<g text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="600" fill="#223441">
+<text x="168.06" y="111.06">A</text>
+<text x="139.94" y="178.94">B</text>
+<text x="122.00" y="222.25">C</text>
+<text x="186.00" y="67.75">D</text>
+<text x="437.26" y="145.00">A</text>
+<text x="510.74" y="145.00">B</text>
+<text x="474.00" y="51.24">C</text>
+<text x="474.00" y="238.76">D</text>
+</g>
+<g font-family="sans-serif" fill="#253b48" font-size="15" text-anchor="middle"><text x="154" y="274">Regular octagon</text><text x="474" y="274">Rectangle of aspect ratio √2</text></g>
+</svg>
