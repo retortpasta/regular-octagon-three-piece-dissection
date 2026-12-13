@@ -13,3 +13,15 @@ jobs:
       - name: Replay the published checks
         run: |
           python3 -I -B verify.py
+          python3 -I -B hexagon.py
+          python3 -I -B chains.py
+          python3 -I -B turn_words.py
+      - name: Check the three-piece search through eight reflex corners
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra check.cpp -o "$RUNNER_TEMP/check"
+          "$RUNNER_TEMP/check" > "$RUNNER_TEMP/counts.txt"
+          diff -u counts.txt "$RUNNER_TEMP/counts.txt"
+      - name: Repeat on disks without the angle classification
+        run: |
+          "$RUNNER_TEMP/check" 0 8 0 > "$RUNNER_TEMP/expanded.txt"
+          diff -u expanded.txt "$RUNNER_TEMP/expanded.txt"

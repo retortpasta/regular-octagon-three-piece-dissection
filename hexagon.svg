@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 926 362" role="img" aria-labelledby="h d">
+<title id="h">Three translations turn a regular hexagon into a rectangle</title>
+<desc id="d">Keep the large pentagon A. Translate triangles B and C at the right tip to the bottom left and top left.</desc>
+<rect width="926" height="362" fill="#f6f8f9" rx="14"/>
+<g stroke="#153951" stroke-linejoin="round" stroke-width="2.6">
+<polygon points="63.00,181.00 158.00,345.54 348.00,345.54 348.00,16.46 158.00,16.46 63.00,181.00" fill="#b5ddd8"/>
+<polygon points="348.00,181.00 443.00,181.00 348.00,16.46 348.00,181.00" fill="#ffbe71"/>
+<polygon points="348.00,181.00 348.00,345.54 443.00,181.00 348.00,181.00" fill="#86b3ed"/>
+<polygon points="562.00,181.00 657.00,345.54 847.00,345.54 847.00,16.46 657.00,16.46 562.00,181.00" fill="#b5ddd8"/>
+<polygon points="562.00,345.54 657.00,345.54 562.00,181.00 562.00,345.54" fill="#ffbe71"/>
+<polygon points="562.00,16.46 562.00,181.00 657.00,16.46 562.00,16.46" fill="#86b3ed"/>
+<path d="M 469 181 h 57 m -10 -10 l 10 10 l -10 10" stroke="#29546a" fill="none" stroke-linecap="round"/>
+</g>
+<g font-family="sans-serif" text-anchor="middle" font-size="22" font-weight="600" fill="#163951">
+<text x="215.00" y="188.00">A</text>
+<text x="379.67" y="133.15">B</text>
+<text x="379.67" y="242.85">C</text>
+<text x="714.00" y="188.00">A</text>
+<text x="593.67" y="297.70">B</text>
+<text x="593.67" y="78.30">C</text>
+</g>
+</svg>
