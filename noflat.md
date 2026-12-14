@@ -19,7 +19,7 @@ Assume neither layout has a straight sector at a junction. A segment between con
 
 Follow a corner of a piece to the other layout. At an ordinary two-piece bend change to the complementary corner and repeat until reaching a site on the outer boundary or an interior three-piece junction. These paths pair the corner occurrences at such sites. Indeed each corner occurrence has one link to its image and, precisely at a two-piece bend, one link to its complement. Unused components are cycles. At a bend the two incident lengths are unchanged as an unordered pair. Starting from a convex angle $b$, the terminal angle is $b$ in the other layout or $360-b$ in the starting layout.
 
-For reference, Part I gives no holes, no boundary triples and a total of four sites in each layout counting boundary meetings and interior triples. Write $p$ for the signed count at 135. It equals four plus the number of splits in the interiors of octagon sides, and four plus the number of convex rectangle triples minus the number of split rectangle corners, under our no-straight assumption. The site types used here are as follows.
+For reference, Part I gives no holes, no boundary triples and a total of four sites in each layout counting boundary meetings and interior triples. Write $p$ for the signed count at 135. With no straight sector, this is four plus the number of splits inside octagon sides. In the rectangle it is four plus the number of convex triples minus the number of split corners, except that a reflex triple gives a count of four. The site types used here are as follows.
 
 | Location | Octagon | Rectangle |
 |---|---|---|
