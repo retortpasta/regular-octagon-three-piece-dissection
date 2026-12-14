@@ -10,7 +10,9 @@
 
 [統合論文 PDF](paper/four.pdf) · [論文のソース](paper/four.tex) · [原問題と4片の構成](https://arxiv.org/abs/2309.14866) · [Kish による2片の排除](https://hexagonmath.org/pdf/2611.01467v1)
 
-各片は正の面積を持ち、内部がつながった多角形領域の閉包とします。各片の境界は、互いに交わらない有限個の単純な多角形の閉曲線です。穴の存在は当初は許します。裏返しを許し、長方形の縦横比は自由です。点だけでつながる片、内部が分離した片、曲線を含む切り方は今回の下限の対象外です。
+各片は空でない連結な内部の閉包で、境界は有限本の線分に含まれるとします。裏返しを許し、長方形の縦横比は自由です。内部が分離した片（点だけでつながる片を含む）と曲線を含む切り方は今回の下限の対象外です。
+
+**付録で条件を緩めました。** 各片の内部がつながっていれば、境界が自分自身に触れることも許せます。自己接触は穴を生みます。穴を埋める片は組み替えの前後で入れ替わっても合同なので、周囲の片とまとめて片数を減らせます。詳しくは [付録A](paper/four.pdf#page=63) を参照してください。
 
 ![Four convex polygons forming an octagon and a rectangle](figure.png)
 
@@ -34,13 +36,13 @@
 
 ## Proposed minimum for connected polygonal pieces
 
-The [consolidated paper](paper/four.pdf) gives a computer-assisted proof proposal that four pieces are necessary and sufficient for a regular octagon and some rectangle. It treats positive-area closures of connected polygonal domains with finitely many disjoint simple boundary cycles. Isometries may reverse orientation. The argument does not cover pinched or disconnected interiors, or curved cuts. It has not been independently refereed.
+The [consolidated paper](paper/four.pdf) gives a computer-assisted proof proposal that four pieces are necessary and sufficient for a regular octagon and some rectangle. Sections 1–16 treat connected interiors and disjoint simple polygonal boundary cycles. Appendix A allows boundary self-contact by reducing any bounded complementary component to a smaller dissection. Each compact piece must be the closure of its nonempty connected interior, with boundary contained in finitely many segments. Reflections are allowed. Disconnected interiors, including parts joined only at a point, and curved cuts are outside the claim. It has not been independently refereed.
 
 The proof guide on page 2 lists the complete case split. The result uses three computational checks, [frame placement](broad.cpp), [convex junction placement](ystar.cpp), and [mixed junction length equalities](mixed.cpp). It does not use a limit on corner counts. The additional [finite search through 17 reflex corners](shards.md) checks a bounded range using earlier reductions.
 
 | New result | Text | Paper | Source |
 |---|---|---|---|
-| Proposed four-piece minimum | Sections 1–16, including the construction | [PDF](paper/four.pdf) | [TeX](paper/four.tex) |
+| Proposed four-piece minimum | Sections 1–16 and Appendix A | [PDF](paper/four.pdf) | [TeX](paper/four.tex) |
 | One T | [Straight sector](solet.md) | [PDF](paper/solet.pdf) | [TeX](paper/solet.tex) |
 | One Y | [Last two dimensions](soley.md) | [PDF](paper/soley.pdf) | [TeX](paper/soley.tex) |
 | One T and one Y | [Mixed junctions](mixed.md) | [PDF](paper/mixed.pdf) | [TeX](paper/mixed.tex) |

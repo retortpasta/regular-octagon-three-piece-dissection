@@ -51,12 +51,14 @@
 {\small\sffamily\color{faint} 14 December 2026 \quad / \quad AI-assisted with OpenAI Codex \quad / \quad Unrefereed}
 \end{center}
 \vspace{2mm}
-\textbf{Abstract.} A regular octagon can be cut into four polygons and rearranged into a rectangle. We present a computer-assisted argument excluding three pieces with connected interiors and disjoint simple polygonal boundary cycles. The target aspect ratio is free and each piece may be reflected. Signed angle counts restrict the networks of cuts. Following the two sides of a corner from one tiling to the other limits the lengths and directions of the cuts. We use exact finite computations for two geometric tests and one classification of length equalities. The argument places no upper bound on the number of bends in the cuts.
+\textbf{Abstract.} A regular octagon can be cut into four polygons and rearranged into a rectangle. We present a computer-assisted argument excluding three pieces with connected interiors and polygonal boundaries, including possible boundary self-contact. The target aspect ratio is free and each piece may be reflected. Signed angle counts restrict the networks of cuts. Following the two sides of a corner from one tiling to the other limits the lengths and directions of the cuts. We use exact finite computations for two geometric tests and one classification of length equalities. The argument places no upper bound on the number of bends in the cuts.
 
 \subsection{Statement and conventions}
 \textbf{Proposed theorem.} Consider a finite collection of plane sets of positive area. Each is the closure of a connected polygonal domain, with boundary a finite disjoint union of simple polygonal cycles. One placement of the pieces covers a regular octagon and another covers a rectangle, exactly and with pairwise disjoint interiors in each placement. Each piece moves by one plane isometry. The minimum number of pieces over all such rectangles is four.
 
-The hypotheses initially allow holes. They exclude pieces with disconnected interiors and pieces pinched at a point. Curved interfaces and more general boundary conventions are outside the claim. The problem is motivated by Sloane and Theobald [1], who give a four-piece construction. Kish [2] rules out two polygonal pieces under broader conventions. Our subject is the remaining three-piece obstruction under the hypotheses just stated.
+\textbf{Extension.} The \hyperlink{pockets}{appendix} allows any compact piece equal to the closure of its nonempty connected interior with boundary contained in finitely many line segments. This includes holes and boundary self-contact. Disconnected interiors and curved cuts are outside the claim.
+
+The problem is motivated by Sloane and Theobald [1], who give a four-piece construction. Kish [2] rules out two polygonal pieces under broader conventions. Our subject is the remaining three-piece obstruction under the hypotheses just stated.
 
 \begin{center}
 \includegraphics[width=.84\linewidth]{figure.png}\par
@@ -1705,5 +1707,30 @@ done
 [2] Kish, \href{https://hexagonmath.org/pdf/2611.01467v1}{\emph{No two-piece dissection of a regular hexagon into a rectangle, and the same for every regular $n$-gon with $n$ at least 5}}, 29 November 2026.
 
 [3] E. D. Demaine, T. Kamata and R. Uehara, \href{https://arxiv.org/abs/2412.03865}{\emph{Dudeney's Dissection is Optimal}}, arXiv:2412.03865.
+
+\appendix
+\parttitle{pockets}{BOUNDARY CONTACTS}{Allowing a piece to touch itself}
+
+\textbf{Corollary.} The same minimum of four holds if each piece $P$ is a compact set equal to the closure of its nonempty connected interior and $\partial P$ is contained in finitely many line segments. Boundary cycles need not be assumed simple or disjoint. Keep the same tiling and motion rules.
+
+Suppose there is a dissection of this kind with at most three pieces. Choose one with the fewest pieces. One piece would make the two containers congruent. The following two arguments use only convexity of the containers, their noncongruence and the bound of three pieces.
+
+\subsection{A bounded complementary component reduces the piece count}
+
+Fix a piece $P$ and align the two copies of $P$ by a rigid motion, allowing reflection. Each bounded component of $\mathbb R^2\setminus P$ lies in the interior of both containers. Indeed a point on or outside a convex container that is not in $P$ has a ray to infinity avoiding $P$. Call the union of the bounded components $H$ and suppose it is nonempty.
+
+In each placement every other piece has its interior in a single component of $\mathbb R^2\setminus P$. Its interior misses even the boundary of $P$, since $P$ is the closure of its interior. A piece assigned to one component cannot meet another open component, by the same closure property. Thus $H$ is covered by pieces assigned to bounded components. Their areas sum to the area of $H$, as the interfaces have area zero and their closures add only points of $P$ on its boundary.
+
+If all other pieces are assigned to bounded components in one placement, then the area equality and positivity force the same in both. Both containers would equal $P\cup H$. Otherwise there must be exactly two other pieces, one assigned to a bounded component in each placement and the other to the unbounded component. There is only one bounded component, and the piece filling it is exactly $\overline H$ in either placement. Even if different labels fill it, these two pieces are congruent, so the pieces left outside are also congruent.
+
+Replace $P$ and the filler by $P^*=P\cup\overline H$ in both placements. This compact set is the closure of its interior, and its boundary is contained in $\partial P$. Its interior is connected. In fact the open set $H$ and the interior of $P$ meet across an open edge of $\partial H$ in the following sense. Subdivide the boundary segments at all intersections and endpoints, including endpoints of overlaps. At a nonvertex point of an edge bounding $H$, one local half-disk belongs to $H$ and the other to the interior of $P$. Such an edge exists since a bounded nonempty open component cannot have finite boundary. The whole small disk lies in $P^*$. Thus the two open sets are joined inside the interior of $P^*$ and their union is dense there. The exterior piece still has disjoint interior from $P^*$, since its interior lies in the open unbounded component. This gives a dissection in the same class with fewer pieces, contrary to minimality.
+
+\subsection{Several local sectors would trap a complementary component}
+
+Use the same subdivision of the finite boundary segments. Locally at a boundary vertex $v$, open sectors alternate between the interior and the exterior of $P$. Indeed off the supporting segments each local sector has constant membership, and the closure condition excludes isolated spikes or slits. Discard artificial subdivisions between sectors of the same type.
+
+If two distinct interior sectors occur, take short radial segments in them from $v$ and join their tips by a polygonal path in the connected open interior. The union contains a simple polygonal cycle through $v$. To see this, subdivide at crossings and overlaps and take a simple path between the two neighbors of $v$ avoiding $v$, then add the two incident edges. The cycle lies in $P$. Near $v$ there are exterior sectors on both sides of the cycle. By the Jordan curve theorem a point in one lies in a bounded component of the complement of $P$, already excluded.
+
+Every boundary vertex therefore has degree two. The finite boundary graph is a disjoint union of simple polygonal cycles. Sections 1--16 apply and give the contradiction. The construction on page 62 also belongs to this larger class. The argument does not cover a piece with disconnected interior, even when its parts meet at a point.
 
 \end{document}
