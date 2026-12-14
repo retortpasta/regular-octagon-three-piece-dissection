@@ -17,6 +17,7 @@ jobs:
           python3 -I -B chains.py
           python3 -I -B arms.py
           python3 -B rectarms.py
+          python3 -B tips.py
           python3 -I -B turn_words.py
       - name: Check the three-piece search through eight reflex corners
         run: |
@@ -74,3 +75,27 @@ jobs:
           g++ -std=c++17 -O3 -Wall -Wextra -ftrapv ystar.cpp -o "$RUNNER_TEMP/ystar"
           "$RUNNER_TEMP/ystar" > "$RUNNER_TEMP/ystar.txt"
           diff -u ystar.txt "$RUNNER_TEMP/ystar.txt"
+      - name: Check the mixed junction length classes
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -ftrapv mixed.cpp -o "$RUNNER_TEMP/mixed"
+          "$RUNNER_TEMP/mixed" > "$RUNNER_TEMP/mixed.txt"
+          diff -u mixed.txt "$RUNNER_TEMP/mixed.txt"
+  shards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the size-partitioned search at 15 or through 17 on manual dispatch
+        run: |
+          g++ -O3 -std=c++17 -fopenmp -Wall -Wextra shards.cpp -o "$RUNNER_TEMP/shards"
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            "$RUNNER_TEMP/shards" 15 17 > "$RUNNER_TEMP/shards.txt"
+            diff -u shards.txt "$RUNNER_TEMP/shards.txt"
+          else
+            "$RUNNER_TEMP/shards" 15 15 > "$RUNNER_TEMP/shards.txt"
+            head -n 2 shards.txt | diff -u - "$RUNNER_TEMP/shards.txt"
+          fi

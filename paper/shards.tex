@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=22pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,unicode-math,booktabs,longtable,array,calc}
+\usepackage{fancyhdr,xcolor,parskip,etoolbox,enumitem,titlesec,fancyvrb}
+\usepackage{hyperref,bookmark}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=0.88]{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\definecolor{navy}{HTML}{163952}
+\definecolor{accent}{HTML}{026D71}
+\definecolor{ink}{HTML}{172A3A}
+\definecolor{faint}{HTML}{607888}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdfauthor={Yusuke Saito},pdftitle={A lower bound of 18 reflex corners for three pieces}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentid}{OCTAGON / FINITE CROSS-CHECK}
+\fancyhead[L]{\sffamily\footnotesize\color{faint} DISCRETE MATHEMATICS \enspace / \enspace RESEARCH NOTE}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}\currentid}
+\fancyfoot[L]{\sffamily\footnotesize\color{faint} YUSUKE SAITO \enspace / \enspace 14 DECEMBER 2026}
+\fancyfoot[R]{\sffamily\footnotesize\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\setlist{leftmargin=1.6em,itemsep=2pt,topsep=4pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\setcounter{secnumdepth}{-1}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{2pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.12}
+\AtBeginEnvironment{longtable}{\small}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small}
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\usepackage{graphicx,needspace}
+\setlength{\emergencystretch}{4em}
+\begin{document}\color{ink}
+
+\begin{center}
+{\LARGE\bfseries\color{navy} A lower bound of 18 reflex corners for three pieces}\par\vspace{2mm}
+{\large Yusuke Saito}\par
+{\small\sffamily\color{faint} 14 December 2026 \quad / \quad AI-assisted with OpenAI Codex \quad / \quad Unrefereed}
+\end{center}
+\textbf{Theorem.} Suppose three pieces dissect a regular octagon into a rectangle. Each piece is the closure of a connected polygonal domain of positive area with boundary a finite union of disjoint simple polygonal cycles. The pieces tile each polygon with disjoint interiors and move by individual isometries, possibly reversing orientation. Then the pieces together have at least \textbf{18 reflex corners} and \textbf{48 corners in total}. If the rectangle has an interior three-piece junction with three convex sectors, the latter bound increases to 49.
+
+A reflex corner has interior angle greater than 180 degrees. Count each corner on its piece once, omitting straight subdivisions. The aspect ratio of the rectangle is free. This is a conditional lower bound on complexity, with no existence claim.
+
+\needspace{5\baselineskip}
+\subsection{Reductions before enumeration}\label{reductions-before-enumeration}
+
+Write \(D\) for the regular octagon of side one, \(R\) for the rectangle, \(r\) for the total number of reflex corners and \(K\) for the number of all corners. By the \href{https://github.com/retortpasta/regular-octagon-three-piece-dissection/blob/main/reflex.md}{signed-angle classification}, \(K=8+p+2r\) where \(p\) counts corners of 135 degrees minus those of 225. The \href{https://github.com/retortpasta/regular-octagon-three-piece-dissection/blob/main/frontier.md}{earlier finite search} rules out \(r\le14\). Here we examine \(15\le r\le17\) with the \href{https://github.com/retortpasta/regular-octagon-three-piece-dissection/blob/main/barrier.md\#consequences-for-both-outer-boundaries}{geometric restrictions on both layouts}. A T has a straight sector, a Y three strictly convex sectors and a reflex junction one sector above 180 degrees.
+
+Every split on the octagon boundary is a vertex. Every split on the rectangle boundary lies strictly inside a side. There are three passes at each \(r\).
+
+\begin{longtable}[]{@{}lllr@{}}
+\toprule\noalign{}
+Pass & Junctions in \(R\) & Junctions in \(D\) & \(p\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & One T & One or two reflex junctions & 4 \\
+2 & One Y & One T with zero or one reflex junction & 5 \\
+3 & One T and one Y & One T with zero or one reflex junction & 5 \\
+\end{longtable}
+
+This includes the entire single-Y case without using any reduction to particular rectangle dimensions. As before, we apply the \href{https://github.com/retortpasta/regular-octagon-three-piece-dissection/blob/main/oneleg.md}{one unsplit side condition} in the second pass.
+
+\subsubsection{Bounding the outer arcs}\label{bounding-the-outer-arcs}
+
+No piece can contain seven consecutive octagon vertices. The argument works whether or not either layout encloses a piece. Set \(d=1+\sqrt2\), \(s=1/\sqrt2\) and \(\delta=\sqrt{1+d^2}\). Two diameters in the seven vertices have directions differing by 45 degrees. At least one is within 22.5 degrees of an axis of the rectangle. Its projection along that axis has length at least \(\delta\cos(\pi/8)=d\). As the rectangle area is \(2d\), the transverse width is at most two.
+
+Yet the convex hull of those seven vertices is wider than two in every direction. At a normal to an old side its width is \(d\), and at the normal to the new chord it is \((1+s)\delta/2>2\). Between successive side normals and their opposites the extreme vertices are fixed. Their projected difference is positive and its second derivative in the direction angle is its negative. Hence the minimum occurs at a normal or its opposite. This proves the bound. In the enumeration the gap is the number of octagon vertices strictly between two successive splits, so each gap is at most four.
+
+In pass 3 with two octagon junctions, the \href{https://github.com/retortpasta/regular-octagon-three-piece-dissection/blob/main/common.md}{common-piece argument} gives gaps two and four, in that order after taking the canonical representative. The five-edge arc belongs to the piece enclosed in the rectangle. In the zero-based face numbering of the verifier this maps octagon face 1 to rectangle face 2. The gap restriction is imposed on the templates and the face correspondence on the maps.
+
+\needspace{5\baselineskip}
+\subsection{The finite check}\label{the-finite-check}
+
+The \href{https://github.com/retortpasta/regular-octagon-three-piece-dissection/blob/main/shards.cpp}{verifier} extends the previous search. It uses the same cut networks, symmetry representatives, interval propagation over real angles and exact length tests. Each ordinary bend has one reflex sector. If \(q\) junctions have a reflex sector, distribute \(b=r-q\) ordinary bends over the interface paths and allow both assignments of the reflex sector at every bend. The position of each straight sector is chosen before forming the cyclic piece boundaries.
+
+Partition the resulting templates by the sorted triple of piece corner counts. A piece and its isometric copy have the same count, so the groups are independent. Within a group, index the rectangle layouts by the sorted triple of cyclic convex/reflex words, taking the least rotation in either reading direction. Write the first two word lengths in six bits each and then concatenate the three words. Their total length \(K\) is fixed in each pass, so the third length is determined. For \(r\le18\), \(K\le49\) and the encoding uses at most 61 bits. All hash collisions are resolved by comparing full keys.
+
+A group stores its own rectangle index. Each record has 18 bits for bend choices and 14 for the template index, with bounds checked on insertion. There are three unordered pairs of incident faces. If \(b_i\) bends lie on pair \(i\), at most \(\prod_i(b_i+1)\le7^3=343\) vectors of reflex counts are possible, by the arithmetic and geometric mean inequality since \(\sum_i b_i\le18\). Propagating the single-layout intervals once per count vector is valid by permutation of bend variables on a pair of faces, as in the \href{https://github.com/retortpasta/regular-octagon-three-piece-dissection/blob/main/extension.md}{interval argument}. The order is restored for matching.
+
+For every key match test all face permutations respecting the required correspondence, all cyclic shifts and both orientations on each face. An empty intersection of angle intervals rejects a match. Then jointly propagate the face and site sums. At no point is a grid of allowable real angles imposed.
+
+The surviving correspondences must admit strictly positive segment lengths. The homogeneous linear equations enforce equal octagon sides, opposite rectangle sides and equal sides on each matched piece, joining portions across straight sectors. A full column rank after sending \(\sqrt2\) to 2641 modulo 10007 certifies full rank over \(\mathbb Q(\sqrt2)\). A reduced nonzero integer row of one weak sign also excludes positive solutions. For every piece whose angles are all fixed multiples of 45 degrees, append both planar closure equations and retest rank. If rank is still deficient, try the \href{https://github.com/retortpasta/regular-octagon-three-piece-dissection/blob/main/frontier.md\#matching-and-length-certificates}{exact kernel test} by substitution of reconstructed basis vectors. A failed reconstruction does not reject a candidate.
+
+\needspace{5\baselineskip}
+\subsection{Counts and reproduction}\label{counts-and-reproduction}
+
+The first two layout counts sum over passes after single-layout propagation. The same octagon data may recur in two passes. Pairs count key matches, maps count compatible corner correspondences before joint propagation, and survivors are the correspondences passing joint propagation. These are algorithmic counts with multiplicity.
+
+\begin{longtable}[]{@{}rrrrr@{}}
+\toprule\noalign{}
+\(r\) & Octagon & Rectangle & Pairs & Maps \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+15 & 345,434,112 & 57,280,701 & 149,062,666 & 12,563,535 \\
+16 & 828,422,262 & 135,370,745 & 299,672,751 & 21,931,970 \\
+17 & 1,967,090,683 & 313,144,646 & 594,372,308 & 37,426,516 \\
+\end{longtable}
+
+Each survivor is listed under its first successful exclusion.
+
+\begin{longtable}[]{@{}rrrrrrr@{}}
+\toprule\noalign{}
+\(r\) & Survivors & Rank & Sign & Closure rank & Kernel & Unresolved \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+15 & 230 & 20 & 195 & 15 & 0 & 0 \\
+16 & 393 & 27 & 350 & 16 & 0 & 0 \\
+17 & 543 & 14 & 511 & 18 & 0 & 0 \\
+\end{longtable}
+
+Run from the repository root with GCC and OpenMP. The endpoints are inclusive. The number of worker threads can be varied. The \href{https://github.com/retortpasta/regular-octagon-three-piece-dissection/blob/main/shards.txt}{expected counts} are on standard output, with cumulative diagnostics for each pass on standard error.
+
+\begin{verbatim}
+g++ -std=c++17 -O3 -Wall -Wextra -fopenmp shards.cpp -o shards
+OMP_NUM_THREADS=4 ./shards 15 17 > replay.txt
+diff -u shards.txt replay.txt
+\end{verbatim}
+
+Before enumeration, the verifier tests an identity reassembly and checks strict interval endpoints. An optional build with \texttt{-DCHECK\_WORDS} recomputes sign words from the restored intervals. All unresolved counts above are zero. Combining the search with the bound through fourteen gives \(r\ge18\), hence \(K\ge48\) in pass 1 and \(K\ge49\) in passes 2 and 3.
+
+\needspace{5\baselineskip}
+\subsection{Background}\label{background}
+
+N. J. A. Sloane and G. A. Theobald, \href{https://arxiv.org/abs/2309.14866}{On Dissecting Polygons into Rectangles}, Section 5 and Figure 21. \href{https://hexagonmath.org/pdf/2611.01467v1}{Kish} rules out two polygonal pieces. This unrefereed computational argument does not claim formal verification or priority.
+
+\end{document}

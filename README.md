@@ -4,34 +4,51 @@
 
 [Verification runs](https://github.com/retortpasta/regular-octagon-three-piece-dissection/actions) · [Research index](https://github.com/retortpasta/integer-sequence-proofs/blob/main/SEVEN.md) · [Original question](https://arxiv.org/abs/2309.14866)
 
-## 正多角形を長方形に組み替える
+## 正八角形から長方形へ
+
+**最小4片という未査読の証明案です。** 3片では組み替えられないことを、切れ目の折れ曲がりの数に上限を設けずに論じます。4片の構成は既知です。
+
+[統合論文 PDF](paper/four.pdf) · [論文のソース](paper/four.tex) · [原問題と4片の構成](https://arxiv.org/abs/2309.14866) · [Kish による2片の排除](https://hexagonmath.org/pdf/2611.01467v1)
+
+各片は正の面積を持ち、内部がつながった多角形領域の閉包とします。各片の境界は、互いに交わらない有限個の単純な多角形の閉曲線です。穴の存在は当初は許します。裏返しを許し、長方形の縦横比は自由です。点だけでつながる片、内部が分離した片、曲線を含む切り方は今回の下限の対象外です。
+
+![Four convex polygons forming an octagon and a rectangle](figure.png)
+
+### 最後に残った3種類の配置
+
+三重点とは3片が内部で出会う点です。長方形では、1片の角が180度になるものをT字、3片の角が90度・135度・135度になるものをY字と呼びます。
+
+| 長方形の三重点 | 排除の理由 | 詳細 |
+|---|---|---|
+| Y字が1点 | 最後の辺長2候補を排除。片方では3本の切れ目が同じ45度の角に集まり、対応する辺が2本しかない。 | [証明](soley.md) · [PDF](paper/soley.pdf) |
+| T字が1点 | 外周の辺長と、切れ目が最初に曲がる方向を追うと、必要な線分同士がぶつかる。 | [証明](solet.md) · [PDF](paper/solet.pdf) |
+| T字とY字が各1点 | 主要な辺長の種類を7以下に絞り、等しい辺の組み合わせを列挙。残った8パターンを直径の上限や交差で排除。 | [証明](mixed.md) · [PDF](paper/mixed.pdf) |
+
+**検証状況**　計算に使ったプログラム、期待出力、再実行方法を公開しています。計算の再現は、幾何学の議論を含む証明全体の形式検証や第三者による査読を意味しません。旧版の途中経過は下記に残しています。
+
+## 正六角形と他の正多角形
 
 **正六角形は、曲線で切っても最小3片。** 正五角形以上の正多角形が2片で長方形にならないことを、ピースの境界の形に依存せずに示します。Kish の先行研究は多角形片の場合を証明しています。下の図では A を固定し、B と C をそれぞれ左下と左上に平行移動します。
 
 ![A regular hexagon and the rectangle obtained by translating its upper and lower caps](hexagon.svg)
 
-**正八角形の最小数は、一般には3片か4片かが残ります。** 以下は各ピースが正の面積とつながった内部を持ち、境界が互いに交わらない単純な多角形の閉曲線からなる場合の必要条件です。裏返しを許し、長方形の縦横比は自由です。
+## Proposed minimum for connected polygonal pieces
 
-- 凹頂点は3片で合計 **15個以上**、頂点全体では **42個以上** 必要です。各片の頂点は配置を変えても1回だけ数え、一直線上の分割点は数えません。[計算と証明](frontier.md)
-- 3片が集まる点が、正八角形と長方形の **両方の内部** に必要です。外周に達する切れ目は、正八角形では **頂点だけ**、長方形では **辺の途中だけ** に限られます。これらの条件は、切れ目が何回折れ曲がっても変わりません。[外周に関する結論](barrier.md#consequences-for-both-outer-boundaries)
+The [consolidated paper](paper/four.pdf) gives a computer-assisted proof proposal that four pieces are necessary and sufficient for a regular octagon and some rectangle. It treats positive-area closures of connected polygonal domains with finitely many disjoint simple boundary cycles. Isometries may reverse orientation. The argument does not cover pinched or disconnected interiors, or curved cuts. It has not been independently refereed.
 
-長方形側に残る三重点の組み合わせは次の3種類です。T字では1片の角が180度、Y字では3片の角が90度・135度・135度です。正八角形側の「凹」は1片の角が225度の三重点を表します。
+The proof guide on page 2 lists the complete case split. The result uses three computational checks, [frame placement](broad.cpp), [convex junction placement](ystar.cpp), and [mixed junction length equalities](mixed.cpp). It does not use a limit on corner counts. The additional [finite search through 17 reflex corners](shards.md) checks a bounded range using earlier reductions.
 
-| 長方形の内部 | 正八角形の内部 | 頂点の合計 |
-|---|---|---:|
-| T字が1点 | 凹が1点または2点 | 偶数で42以上 |
-| Y字が1点 | T字が1点、凹が0点または1点 | 奇数で43以上 |
-| T字とY字が各1点 | T字が1点、凹が0点または1点 | 奇数で43以上 |
+| New result | Text | Paper | Source |
+|---|---|---|---|
+| Proposed four-piece minimum | Sections 1–16, including the construction | [PDF](paper/four.pdf) | [TeX](paper/four.tex) |
+| One T | [Straight sector](solet.md) | [PDF](paper/solet.pdf) | [TeX](paper/solet.tex) |
+| One Y | [Last two dimensions](soley.md) | [PDF](paper/soley.pdf) | [TeX](paper/soley.tex) |
+| One T and one Y | [Mixed junctions](mixed.md) | [PDF](paper/mixed.pdf) | [TeX](paper/mixed.tex) |
+| Separate cross-check for 15–17 reflex corners | [Search and counts](shards.md) | [PDF](paper/shards.pdf) | [TeX](paper/shards.tex) |
 
-Y字が1点だけなら、正八角形の一辺を1としたとき、長方形の切れ目のない辺の長さは $2$ または $(\sqrt{9+8\sqrt2}-1)/2$ の [2通り](coincidence.md) に限られます。どの行についても、3片の具体例は得られていません。
+## Earlier results and intermediate reductions
 
-前版の三重点の証明で、折れた後の向きを2か所取り違えていました。該当部分を、長方形の対角線が正八角形の直径を超えることを使う証明に差し替えました。[修正の詳細](junction.md#revision-and-sources)
-
-凸なピースなら下図の4片が最小です。
-
-![Four convex polygons forming an octagon and a rectangle](figure.png)
-
-## Results
+The table records the stages of the argument. Statements about cases left open in the individual notes refer to those stages. The [revised junction note](junction.md#revision-and-sources) documents a correction to an earlier direction argument. The consolidated proof uses the direct single-T argument in Section 3.
 
 | Question | Result and scope | Note | Source |
 |---|---|---|---|
@@ -53,25 +70,7 @@ Y字が1点だけなら、正八角形の一辺を1としたとき、長方形�
 | Which rotations could work? | For three orientation-preserving motions of polygonal pieces, a finite group of relative rotations must have order divisible by eight. | [Rotation obstruction](rotations.md) · [PDF](paper/rotations.pdf) | [TeX](paper/rotations.tex) |
 | How many convex pieces suffice for an octagon? | Four are necessary and sufficient. Coordinates and the exact verifier give the upper bound. | [Convex case](research.md) · [PDF](paper/main.pdf) | [TeX](paper/main.tex) |
 
-The three-piece results above assume positive-area pieces with connected polygonal interiors and disjoint simple boundary cycles unless otherwise specified. Reflections are allowed unless a direct-motion hypothesis is stated. A T means that one sector at an interior junction of three pieces is straight. The two other sectors need not be equal. The aspect ratio is free. These notes address one dissection problem, [OEIS A362939](https://oeis.org/A362939). The [polygonal two-piece theorem of Kish](https://hexagonmath.org/pdf/2611.01467v1) and the constructions of Sloane and Theobald are prior results. The extension to arbitrary closed tilings uses area distributions and pointwise cancellations. The general three-piece question for the octagon is open in the sources checked.
-
-## What remains
-
-Every cut reaching the outer boundary ends at a vertex of the octagon and in the interior of a side of the rectangle, in their respective layouts. The [final classification](barrier.md#consequences-for-both-outer-boundaries) leaves three types of rectangle data. Write Y for a junction with angles 90, 135 and 135 degrees. The signed count $p$ is the number of 135-degree corners minus the number of 225-degree corners. With $r$ reflex corners, the total number of corners is $8+p+2r$.
-
-| Rectangle junctions | Octagon junctions | $p$ |
-|---|---|---:|
-| One T | One or two reflex junctions | 4 |
-| One Y | One T, possibly also one reflex junction | 5 |
-| One T and one Y | One T, possibly also one reflex junction | 5 |
-
-For a single Y, normalize the octagon side to one and put $A=2+2\sqrt2$. The unique unsplit rectangle side has length in
-$$
-\left\{2,\ (\sqrt{1+4A}-1)/2\right\}.
-$$
-None of these necessary conditions establishes existence. The finite search through fourteen uses the earlier geometric restrictions without relying on the full classification above.
-
-The [revised junction argument](junction.md#revision-and-sources) replaces two erroneous directions in the earlier local case analysis with a diagonal bound. The later proofs use the corrected argument or derive the side rules directly.
+The three-piece results above assume positive-area pieces with connected polygonal interiors and disjoint simple boundary cycles unless otherwise specified. Reflections are allowed unless a direct-motion hypothesis is stated. A T means that one sector at an interior junction of three pieces is straight. The two other sectors need not be equal. The aspect ratio is free. These notes address one dissection problem, [OEIS A362939](https://oeis.org/A362939). The [polygonal two-piece theorem of Kish](https://hexagonmath.org/pdf/2611.01467v1) and the constructions of Sloane and Theobald are prior results. The extension to arbitrary closed tilings uses area distributions and pointwise cancellations.
 
 ## Reproduction
 
@@ -82,6 +81,7 @@ python3 -I -B verify.py
 python3 -I -B hexagon.py
 python3 -I -B arms.py
 python3 -B rectarms.py
+python3 -B tips.py
 python3 -I -B turn_words.py
 g++ -std=c++17 -O3 -Wall -Wextra check.cpp -o check
 ./check > replay.txt
@@ -104,6 +104,12 @@ done
 g++ -std=c++17 -O3 -Wall -Wextra -ftrapv ystar.cpp -o ystar
 ./ystar > ystar-replay.txt
 diff -u ystar.txt ystar-replay.txt
+g++ -std=c++17 -O2 -Wall -Wextra -ftrapv mixed.cpp -o mixed
+./mixed > mixed-replay.txt
+diff -u mixed.txt mixed-replay.txt
+g++ -std=c++17 -O3 -Wall -Wextra -fopenmp shards.cpp -o shards
+OMP_NUM_THREADS=4 ./shards 15 17 > shards-replay.txt
+diff -u shards.txt shards-replay.txt
 ```
 
 - `verify.py` replays the original convex-case proof and the four-piece certificate.
@@ -115,12 +121,14 @@ diff -u ystar.txt ystar-replay.txt
 - [frontier.cpp](frontier.cpp) exhausts the next three reflex counts. See the [table](frontier.txt).
 - [broad.cpp](broad.cpp) checks the frame bounds. [cap.cpp](cap.cpp) tests the two-edge arc in the proof for both layouts. [ystar.cpp](ystar.cpp) checks the configuration used in the dimension test. The three verifiers use integer bounds.
 
+[tips.py](tips.py) checks 108 combinations of local continuations in the equal-portion case. [mixed.cpp](mixed.cpp) checks 14,235 initial length partitions, giving the [eight patterns](mixed.txt) used in Section 15. [shards.cpp](shards.cpp) partitions the search by piece size. Pushes replay the 15-reflex-corner row of [its output](shards.txt). Trigger the workflow manually for the full 15–17 range.
+
 The computations check the stated finite arguments and constructions. The area and field arguments are mathematical proofs for human review. There is no claim of formal verification or precedence.
 
-Rebuild each PDF with XeLaTeX and the Latin Modern fonts.
+Rebuild each PDF from the repository root with XeLaTeX and the Latin Modern fonts. Keep `figure.png` in the root for the consolidated paper.
 
 ```sh
-for name in main motions reflex rotations junction extension noflat single lens oneleg field frontier broad common necessity pair six barrier reduce coincidence; do
+for name in main motions reflex rotations junction extension noflat single lens oneleg field frontier broad common necessity pair six barrier reduce coincidence solet soley mixed shards four; do
   xelatex -halt-on-error -output-directory=paper "paper/$name.tex"
   xelatex -halt-on-error -output-directory=paper "paper/$name.tex"
 done
