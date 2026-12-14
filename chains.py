@@ -1,4 +1,7 @@
-"""Check the final table of the no-junction paper in Z[sqrt(2)].
+"""Replay a historical contact table from revision 458ef3d in Z[sqrt(2)].
+
+The surrounding direction argument was superseded by the diagonal
+proof in junction.md. This script is no longer used to prove the claim.
 
 Coordinates are multiplied by two. A pair (x,y) represents x+y*sqrt(2).
 Allow coincident second segments in reverse. A terminal contact at

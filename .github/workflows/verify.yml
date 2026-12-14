@@ -15,6 +15,8 @@ jobs:
           python3 -I -B verify.py
           python3 -I -B hexagon.py
           python3 -I -B chains.py
+          python3 -I -B arms.py
+          python3 -B rectarms.py
           python3 -I -B turn_words.py
       - name: Check the three-piece search through eight reflex corners
         run: |
@@ -25,3 +27,19 @@ jobs:
         run: |
           "$RUNNER_TEMP/check" 0 8 0 > "$RUNNER_TEMP/expanded.txt"
           diff -u expanded.txt "$RUNNER_TEMP/expanded.txt"
+  extension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Cross-check the old counts and extend the search through eleven
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra -fopenmp -DTRACE_BASIS extend.cpp -o "$RUNNER_TEMP/extend"
+          "$RUNNER_TEMP/extend" 0 8 > "$RUNNER_TEMP/old.txt"
+          diff -u counts.txt "$RUNNER_TEMP/old.txt"
+          "$RUNNER_TEMP/extend" 9 11 > "$RUNNER_TEMP/new.txt"
+          diff -u extension.txt "$RUNNER_TEMP/new.txt"

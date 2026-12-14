@@ -79,9 +79,9 @@ has unit flanks, so $L=W+2$, whence $W=\sqrt2$. In the first case
 the two remaining nonunit edges of lengths $L-1$ and $W-1$ cannot pair.
 In the second, the two unit arms at each middle segment meet at their
 common apex. Thus there are two triangular pieces of angles 45, 45, 90.
-In $D$ each triangle has to meet the outer boundary and can expose just
-one unit edge, since it has no 135. Its interior apex is now 45. The
-third piece would have reflex angles 315 in $D$ and 270 in $R$.
+The remaining piece contains all four corners of the rectangle.
+This is impossible since its diagonal has length at least
+$\sqrt{2A}>\operatorname{diam}(D)$.
 
 Here $\operatorname{diam}(D)=\sqrt{4+2\sqrt2}$. If $W=1$, each long side needs at least two splits since
 $L>1+\operatorname{diam}(D)$. Each middle interval is unit, as a nonunit
@@ -99,140 +99,17 @@ overlap since $2\sqrt2>d$. All are impossible.
 
 ## One split on each side
 
-Put $x=L-1$, $y=W-1$. Each side consists of a unit edge adjacent to
-the 135 and an edge of length $m=x$ or $y$ adjacent to the 45. We have
-$x>1$ and $y>a$. Indeed the unit arm from the short side projects
-distance $a$ toward its 45 end. Equality would land on the adjacent
-long side at distance $a$ from the corner, where there is no split.
-Consequently $x< A/(1+a)-1<d$.
-
-Every nonunit rectangle edge now has ends 90 and 45. All its immediately
-neighboring sides are unit. At its 90 end this follows by tracing to
-the unique $D$ switch, whose other side next to the 90 is an outer
-unit edge. At the 45 end it follows from the rectangle arm length.
-For the whole path all next sides at both ends remain unit, by the
-bend rule and the unit outer edges on each side of a $D$ switch.
-
-Consider a nonunit arm in $D$ of length $l$. Its far end is a bend,
-since $l<d$. Follow the path from whichever end reaches this arm's
-switch first. The other end of the side has not switched yet (the arm
-cannot be a full chord), so the two angles on the incoming piece are
-90 and 45, as at the initial rectangle edge. The 90 must be at the
-split. To see this, put $c=d/2$ and place the arm from $(c,1/2)$
-horizontally left. The 45 sector at its start lies above it. A 90
-bend on that side would require a unit segment straight up from
-height $1/2$, outside $D$. The bend is therefore 45 on the lower side,
-followed by a unit segment southeast. This also shows that in a
-nonunit path the first switch takes 90 to 45 and the second takes
-45 to 90 at the other end. In particular an internal rectangle segment
-of nonunit length on this path, viewed on the piece with a convex 45
-at one end, has either 90 or 315 at the other. Before and after the
-two switches its two faces have angle pairs $(90,45)$ and $(270,315)$
-up to order. Between switches they have pairs $(45,315)$ and $(315,45)$.
-
-We next show $x<1+a$. Otherwise $y<1$, and all four $D$ arms are nonunit
-with lengths $x,x,y,y$. Two adjacent split vertices cannot have 90 and
-90 facing along the common side, since a unit edge starting with those
-angles has no available switch and there is no such rectangle edge.
-Nor can they have 45 and 45, since their arms cross after distance $a$.
-If they have 45 and 90, the outer edge with these ends has no available
-$D$ switch. The 90 cannot switch at all, so it must end at an $R$
-boundary edge. On the other end an $R$ switch would require a subsequent
-$D$ switch before ending in $R$. Thus that rectangle edge must have
-ends 90 and 45 and unit length, impossible since $x,y\ne1$.
-The four split vertices alternate with unsplit vertices. This last conclusion only needed $x,y\ne1$ and $x,y>a$.
-
-Place an arm of length $x$ from $(-1/2,c)$ southeast. The split vertex
-$(c,1/2)$ sends its arm southwest or west. Southwest meets the first
-arm at respective distances $a$ and $1+a$ from their starts, impossible.
-A westward arm meets the next, upward unit segment of the first cut.
-The upward segment lies on the vertical line with coordinate $ax-1/2$, strictly between $c-y$
-and $c$, and the vertical segment from height $c-ax$ to $c-ax+1$
-straddles $1/2$. This proves the bound.
-
-## The second segments in the rectangle
-
-For any rectangle split choose local coordinates with its 45-side corner
-at $(0,0)$ and the split at $(m,0)$. The arm ends at
-$P=(m-a,a)$, an interior bend. Its face containing the 135 at the
-split can be tracked through bends to a unit octagon edge starting
-at 135. The other end of that octagon edge starts at 45, 90 or 135.
-Until it reaches $P$ its only possible switches, in order, are
-$45\to135$ in $R$ or $135\to45$ in $R$ followed possibly by
-$45\to90$ in $D$. This list follows from the sign rule.
-
-On arriving at $P$ the angle is positive after zero or two switches
-at that end, and negative after one. A 90 at $P$ on the 135 face is
-impossible. It would have to end at a
-rectangle boundary 90, since it cannot switch in $R$. The tracked end
-at the split, after switching $135\to45$, must then switch
-$45\to90$ in $D$ to end in $R$ too. There is no rectangle edge with
-two 90 ends. Thus the possible angles at $P$ on the 135 face are
-$45,135,225,315$. The next length is unit for magnitude 135, and for
-magnitude 45 it is one of $1,x,y$, from the neighboring side at the last
-switch or outer edge. The reflex cases would send the next segment west
-by one or south by at least $\min(1,y)>a$. Both leave the rectangle
-since $m<1+a$.
-
-If the angle is 135 the next segment runs north by one. If it is 45
-the next segment runs east. Its length $l$ cannot exceed one. Otherwise
-the nonunit path rule gives 90 or 315 at its far end on this face,
-followed by a unit segment south or northeast. The first would cross
-the bottom edge and the second would exceed the right edge $m+1$
-since $m-a+l+a>m+1$.
-
-If $y\ne1$ all four $D$ arms are nonunit. As proved in the alternating
-vertex argument above, no two split octagon vertices can be adjacent.
-The unit $D$ edge tracked from 135 at the split must have its other
-end at 45 or 90. A 90 was excluded above. With 45 the only possibility
-is an unswitched 45 at $P$ (a switch would give a reflex sector on this
-face). Its eastward continuation therefore has the length of the $D$
-arm at that 45. All four such arms are used, since the four unit
-$D$ edges with ends 135 and 45 are distinct and each 135 end can reach
-only one first switch. Two have length $x>1$, a contradiction.
-
-## The last aspect ratio
-
-It remains that $y=1$ and $x=\sqrt2$. Each arm has one of the two
-unit continuations just found. For completeness the following small
-intersection table records the local check. At a corner put the long
-side on the positive horizontal axis and the short side on the positive
-vertical axis. Say a split points toward the corner if its 45 is on
-that side. In each row the pair is the angle at the first bend on the
-135 face of the horizontal and vertical arms respectively.
-
-| Horizontal points toward | Vertical points toward | Pairs not excluded by these two chains |
-| --- | --- | --- |
-| yes | yes | none |
-| yes | no | $(45,135)$ or $(135,45)$ |
-| no | yes | $(135,45)$ |
-| no | no | all four |
-
-To verify the table use the following coordinates for each two-segment
-chain, with the two options listed in order 45, 135. For the horizontal
-split directed toward the corner use
-$(2a,0),(a,a),(a+1,a)$ or $(2a,0),(a,a),(a,a+1)$.
-For the vertical split directed toward the corner use
-$(0,1),(a,1-a),(a,2-a)$ or $(0,1),(a,1-a),(a+1,1-a)$.
-Reflect in the corresponding midline for a split directed away.
-A transverse intersection inside a segment is impossible, and at a
-bend exactly two noncollinear rays must meet. There is one permitted
-overlap. In the second row with $(135,45)$ the two second segments
-coincide in reverse, joining $(a,a)$ to $(a,1+a)$. These are the two
-ends of a single cut consisting of three unit segments.
-
-Each side points to one corner. By the first row every corner receives
-exactly one of the four choices. For each long side, at the corner
-to which it does not point, the third row requires its first bend
-angle on the 135 face to be 135. Hence at the corner to which it
-points the second row forces the overlap. The two long sides therefore
-belong to two different cuts of three unit segments each.
-
-There is now no internal segment of length $\sqrt2$ in the rectangle.
-The path starting at an outer edge of that length must go through a
-single internal segment in $D$ and end at the other such rectangle
-edge. Both switches would occur on that one octagon segment. This
-would make it a full chord of length $d>\sqrt2$, a contradiction.
+The four outer arcs between consecutive splits each contain exactly
+one rectangle corner. The two disjoint cuts pair the four split points
+without interlacing. Thus each cut bounds a cap with one of the arcs,
+and these two arcs are opposite in cyclic order. The middle piece
+contains both remaining arcs and hence two opposite rectangle corners.
+Their distance satisfies
+$$
+ L^2+W^2\ge 2LW=4+4\sqrt2>4+2\sqrt2=\operatorname{diam}(D)^2.
+$$
+This contradicts preservation of distance on the middle piece and
+completes the proof of the proposition.
 
 ## An additional case with only two rectangle splits
 
@@ -339,8 +216,8 @@ Together these exclusions show that if the octagon has no interior
 junction, then the rectangle must have an interior junction with a
 straight sector. Indeed the classification leaves at most two interior junctions. A lone junction without a straight sector must be convex. Two junctions leave just two boundary meetings.
 
-## Checks and sources
+## Revision and sources
 
-The [short verifier](https://github.com/retortpasta/regular-octagon-three-piece-dissection/blob/main/chains.py) reproduces the last table with doubled coordinates in $\mathbb Z[\sqrt2]$. It retains terminal contacts and allows the two second segments to be the same segment in reverse. The proof of the proposition is independent of the finite enumeration by reflex count.
+The [previous version](https://github.com/retortpasta/regular-octagon-three-piece-dissection/blob/458ef3dac33693f53b0e6b28783a73781b531d79/junction.md) used incorrect directions in the one-split-per-side case. The indicated octagon continuation after the southeast segment goes west, and the rectangle continuation at the 315 angle goes northwest. The diagonal argument replaces that case in full. The old contact calculation in chains.py is retained for reproducibility only. This proof uses neither that calculation nor a finite search by reflex count.
 
 The problem and four-piece upper bound appear in N. J. A. Sloane and G. A. Theobald, [On Dissecting Polygons into Rectangles](https://arxiv.org/abs/2309.14866), Figure 21. For the use of edge and vertex matching in dissection lower bounds see E. D. Demaine, T. Kamata and R. Uehara, [Dudeney's Dissection is Optimal](https://arxiv.org/abs/2412.03865), version 4. This proposition does not decide whether three pieces with a junction can work. No priority claim is made.
